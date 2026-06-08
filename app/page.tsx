@@ -4,7 +4,7 @@ import Image from "next/image";
 import { supabase } from "./utils/client";
 import { useState, useEffect } from "react";
 import { getTimeAgo } from "./utils/time";
-import { posts as initialPosts, type Post } from "./mocks/posts";
+import {  type Post } from "./mocks/posts";
 
 function HeartIcon({ filled }: { filled: boolean }) {
   if (filled) {
@@ -93,7 +93,7 @@ function PostCard({ post, onLike }: { post: Post; onLike: (id: number | string) 
 }
 
 export default function Home() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [posts, setPosts] = useState<Post[]>([]);
 
   const handleLike = (postId: number | string) => {
     setPosts((prevPosts) =>
